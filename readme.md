@@ -39,5 +39,5 @@ Proposal stage. Dataset collection and model training are planned next.
 | Saifa Anan | 233017012 |
 
 ## Proposal
-See [docs/Project Proposal.pdf](docs/Project Proposal.pdf)
+See [Project Proposal](docs/Project%20Proposal.pdf)
 
