@@ -1,1 +1,7 @@
-
+ultralytics
+opencv-python
+streamlit
+folium
+pandas
+scikit-learn
+Pillow
