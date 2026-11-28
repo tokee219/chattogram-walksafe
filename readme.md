@@ -27,7 +27,7 @@ locations need attention first.
 - Pandas
 
 ## System Workflow
-![Flowchart](docs/flowchart.png)
+![Flowchart](docs/Flowchart.png)
 
 ## Project Status
 Proposal stage. Dataset collection and model training are planned next.
