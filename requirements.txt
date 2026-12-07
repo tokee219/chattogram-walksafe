@@ -1,7 +1,5 @@
-ultralytics
-opencv-python
 streamlit
-folium
+ultralytics
+opencv-python-headless
 pandas
-scikit-learn
-Pillow
+pillow
