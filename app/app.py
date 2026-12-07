@@ -1,11 +1,15 @@
+import os
+from datetime import datetime
 from pathlib import Path
 
+import pandas as pd
 import streamlit as st
 from PIL import Image
 from ultralytics import YOLO
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT / "models" / "best.pt"
+REPORTS_PATH = ROOT / "reports.csv"
 
 st.set_page_config(page_title="Chattogram WalkSafe", page_icon="🚶")
 st.title("Chattogram WalkSafe")
@@ -34,6 +38,10 @@ def level(p_blocked):
 
 
 file = st.file_uploader("Choose an image", type=["jpg", "jpeg", "png"])
+place = st.text_input("Place name (for example, GEC Circle)")
+col1, col2 = st.columns(2)
+lat = col1.number_input("Latitude", value=22.3569, format="%.6f")
+lon = col2.number_input("Longitude", value=91.7832, format="%.6f")
 
 if file:
     img = Image.open(file).convert("RGB")
@@ -47,3 +55,25 @@ if file:
 
     st.subheader(answer)
     st.write(f"Chance of obstruction: {p_blocked:.0%}")
+
+    if st.button("Save report"):
+        row = {
+            "time": datetime.now().strftime("%Y-%m-%d %H:%M"),
+            "place": place,
+            "latitude": lat,
+            "longitude": lon,
+            "p_blocked": round(p_blocked, 3),
+            "level": answer,
+        }
+        pd.DataFrame([row]).to_csv(
+            REPORTS_PATH, mode="a", header=not REPORTS_PATH.exists(), index=False
+        )
+        st.success("Saved")
+
+if REPORTS_PATH.exists():
+    st.subheader("Saved reports")
+    data = pd.read_csv(REPORTS_PATH)
+    st.dataframe(data)
+    st.map(data[["latitude", "longitude"]])
+
+st.caption("Note: results are a model estimate. The three levels are approximate.")
