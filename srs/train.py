@@ -1,3 +1,11 @@
+"""
+Fine-tune a pretrained YOLOv8n classification model on the split dataset.
+
+Run in Colab (GPU is faster, CPU also works):
+    python src/train.py
+The best weights are saved to Google Drive in:
+    walksafe_runs/cls_final_v1/weights/best.pt
+"""
 from ultralytics import YOLO
 
 DATA = "/content/dataset_final"
@@ -15,6 +23,10 @@ def main():
         project=PROJECT,
         name=NAME,
     )
+
+    # check the best model on the validation images
+    metrics = model.val()
+    print("Validation accuracy:", metrics.top1)
 
 
 if __name__ == "__main__":
