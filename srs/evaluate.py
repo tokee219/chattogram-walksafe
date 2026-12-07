@@ -1,4 +1,15 @@
+"""
+Test the trained model on the test folder and print precision, recall,
+F1 and the confusion matrix. Also saves the confusion matrix as a picture.
+"""
 import os
+
+import matplotlib.pyplot as plt
+from sklearn.metrics import (
+    ConfusionMatrixDisplay,
+    classification_report,
+    confusion_matrix,
+)
 from ultralytics import YOLO
 
 WEIGHTS = "/content/drive/MyDrive/walksafe_runs/cls_final_v1/weights/best.pt"
@@ -20,6 +31,12 @@ def main():
     correct = sum(t == p for t, p in zip(y_true, y_pred))
     print("Test images:", len(y_true))
     print("Test accuracy:", round(correct / len(y_true), 3))
+
+    print(classification_report(y_true, y_pred, target_names=CLASSES))
+    print(confusion_matrix(y_true, y_pred))
+
+    ConfusionMatrixDisplay.from_predictions(y_true, y_pred, display_labels=CLASSES)
+    plt.savefig("confusion_matrix.png", dpi=150)
 
 
 if __name__ == "__main__":
