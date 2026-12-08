@@ -29,7 +29,7 @@ authorities decide which locations need attention first.
 ![Flowchart](docs/Flowchart.png)
 
 ## Live App
-https://chattogram-walksafe.streamlit.app/
+
 ## Results
 Model: YOLOv8n classification (Encroached vs Unencroached)
 Dataset: about 1300 photos (Encroached 779, Unencroached 519)
