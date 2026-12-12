@@ -29,7 +29,7 @@ authorities decide which locations need attention first.
 - scikit-learn and Matplotlib (evaluation)
 
 ## System Workflow
-![Flowchart](docs/flowchart.png)
+![Flowchart](docs/Flowchart.png)
 
 1. The user uploads a photo.
 2. The classifier decides: Encroached, Unencroached, or NotFootpath.
@@ -39,7 +39,6 @@ authorities decide which locations need attention first.
 6. The user can save the report with a place name and location.
 
 ## Live App
-https://YOUR-APP-NAME.streamlit.app
 
 ## Dataset
 - Encroached: 779 photos
@@ -92,4 +91,4 @@ streamlit run app/app.py
 | Saifa Anan | 233017012 |
 
 ## Proposal
-See [Project Proposal](docs/Project_Proposal.pdf)
+See [Project Proposal](docs/Project Proposal.pdf)
