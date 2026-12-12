@@ -1,7 +1,11 @@
 """
-Split the footpath images into train / val / test (70 / 15 / 15).
+Split the images into train / val / test (70 / 15 / 15).
+Now there are THREE classes: Encroached, NotFootpath, Unencroached.
 Copies of the same picture (Roboflow "-Copy" and ".rf.<hash>" names) are
 kept together, so a picture and its twin never end up in different groups.
+
+Run in Colab after mounting Google Drive:
+    python src/prepare_dataset.py
 """
 import os
 import re
@@ -10,8 +14,8 @@ import random
 from PIL import Image
 
 SRC = "/content/drive/MyDrive/Chattogram_WalkSafe/FootpathVision"
-DST = "/content/dataset_final"
-CLASSES = ["Encroached", "Unencroached"]
+DST = "/content/dataset_v2"
+CLASSES = ["Encroached", "NotFootpath", "Unencroached"]
 EXTS = (".jpg", ".jpeg", ".png")
 
 random.seed(42)
