@@ -1,6 +1,6 @@
 """
-Test the trained model on the test folder and print precision, recall,
-F1 and the confusion matrix. Also saves the confusion matrix as a picture.
+Test the trained 3-class model on the test folder and print precision,
+recall, F1 and the confusion matrix. Also saves the confusion matrix picture.
 
 Run in Colab:
     python src/evaluate.py
@@ -15,13 +15,15 @@ from sklearn.metrics import (
 )
 from ultralytics import YOLO
 
-WEIGHTS = "/content/drive/MyDrive/walksafe_runs/cls_final_v1/weights/best.pt"
-TEST_DIR = "/content/dataset_final/test"
-CLASSES = ["Encroached", "Unencroached"]  # same order as the model's class ids
+WEIGHTS = "/content/drive/MyDrive/walksafe_runs/cls_final_v2/weights/best.pt"
+TEST_DIR = "/content/dataset_v2/test"
+# YOLO sorts class folders alphabetically, so the ids follow this order
+CLASSES = ["Encroached", "NotFootpath", "Unencroached"]
 
 
 def main():
     model = YOLO(WEIGHTS)
+    print("Model classes:", model.names)
 
     y_true, y_pred = [], []
     for idx, cls in enumerate(CLASSES):
@@ -39,7 +41,7 @@ def main():
     print(confusion_matrix(y_true, y_pred))
 
     ConfusionMatrixDisplay.from_predictions(y_true, y_pred, display_labels=CLASSES)
-    plt.savefig("confusion_matrix.png", dpi=150)
+    plt.savefig("confusion_matrix_v2.png", dpi=150)
 
 
 if __name__ == "__main__":
